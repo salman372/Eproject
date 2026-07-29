@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | KIN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='900' font-family='Arial Black' fill='%23111'>K</text><circle cx='75' cy='20' r='12' fill='%23FF5A00' /></svg>">
+</head>
+<style>
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+    body {
+        background: #fafafa;
+    }
+
+    nav {
+        background-color: #FFFFFF;
+        padding: 0 50px;
+        height: 70px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav-left {
+        flex: 1;
+    }
+
+    .nav-left a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+        flex: 1;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        font-weight: 600;
+        color: #1A1A1A;
+        font-size: 16px;
+        text-transform: uppercase;
+        transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #E85D75;
+    }
+
+    .nav-sale {
+        color: red;
+        display: inline-block;
+        animation: shake 0.5s linear infinite;
+    }
+
+    @keyframes shake {
+        0% {
+            transform: translate(1px, 1px) rotate(0deg);
+        }
+
+        10% {
+            transform: translate(-1px, -2px) rotate(-1deg);
+        }
+
+        20% {
+            transform: translate(-3px, 0px) rotate(1deg);
+        }
+
+        30% {
+            transform: translate(3px, 2px) rotate(0deg);
+        }
+
+        40% {
+            transform: translate(1px, -1px) rotate(1deg);
+        }
+
+        50% {
+            transform: translate(-1px, 2px) rotate(-1deg);
+        }
+
+        60% {
+            transform: translate(-3px, 1px) rotate(0deg);
+        }
+
+        70% {
+            transform: translate(3px, 1px) rotate(-1deg);
+        }
+
+        80% {
+            transform: translate(-1px, -1px) rotate(1deg);
+        }
+
+        90% {
+            transform: translate(1px, 2px) rotate(0deg);
+        }
+
+        100% {
+            transform: translate(1px, -2px) rotate(-1deg);
+        }
+    }
+
+    .nav-right {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .icon-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+    .icon-btn svg {
+        width: 24px;
+        height: 24px;
+        fill: #1A1A1A;
+        transition: fill 0.3s;
+    }
+
+    .icon-btn:hover svg {
+        fill: #E85D75;
+    }
+
+    .top-bar {
+        background: #111;
+        color: white;
+        padding: 10px 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .top-bar p {
+        display: inline-block;
+        animation: scroll 12s linear infinite;
+        font-weight: 500;
+    }
+
+    @keyframes scroll {
+        0% {
+            transform: translateX(100vw);
+        }
+
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+
+    .contact-hero {
+        height: 55vh;
+        background:
+            linear-gradient(rgba(0, 0, 0, .25), rgba(0, 0, 0, .25)),
+            url("contact.jpg") center center/cover no-repeat;
+    }
+
+    .hero-overlay {
+        text-align: center;
+        color: white;
+    }
+
+    .hero-overlay h1 {
+        font-size: 68px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        margin-bottom: 10px;
+    }
+
+    .hero-overlay p {
+        font-size: 18px;
+        opacity: .9;
+    }
+
+    .contact {
+        max-width: 1200px;
+        margin: 100px auto;
+        padding: 0 70px;
+        gap: 120px;
+    }
+
+    .contact-left h1 {
+        font-size: 52px;
+        margin-bottom: 20px;
+        font-weight: 800;
+    }
+
+    .contact-left p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 40px;
+    }
+
+    .info {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .info-box {
+        background: white;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, .05);
+    }
+
+    .info-box h3 {
+        margin-bottom: 8px;
+        color: #111;
+    }
+
+    .info-box p {
+        margin: 0;
+    }
+
+    .contact-right {
+        padding: 10px;
+    }
+
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid #d8d8d8;
+        background: transparent;
+        padding: 18px 0;
+        margin-bottom: 28px;
+        font-size: 17px;
+        outline: none;
+        transition: .3s;
+    }
+
+    input:focus,
+    textarea:focus {
+        border-bottom: 2px solid black;
+    }
+
+    textarea {
+        height: 170px;
+        resize: none;
+    }
+
+    button {
+        background: black;
+        color: white;
+        border: none;
+        padding: 18px 60px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .35s;
+    }
+
+    button:hover {
+        background: #222;
+    }
+
+    @media(max-width:900px) {
+
+        .contact {
+            grid-template-columns: 1fr;
+            padding: 0 25px;
+        }
+
+        .contact-left h1 {
+            font-size: 40px;
+        }
+
+        .contact-right {
+            padding: 30px;
+        }
+
+    }
+
+    .contact-details {
+        margin-top: 50px;
+    }
+
+    .contact-details div {
+        margin-bottom: 35px;
+    }
+
+    .contact-details h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .contact-details p {
+        color: #666;
+    }
+</style>
+
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="index.html">
+                <svg width="100" height="40" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="55" font-family="Arial Black, sans-serif" font-size="60" font-weight="900"
+                        fill="#000000">
+                        KIN
+                    </text>
+                    <circle cx="150" cy="12" r="10" fill="#FF5A00" />
+                </svg>
+            </a>
+        </div>
+
+        <ul>
+            <li><a href="men.html">Men</a></li>
+            <li><a href="women.html">Women</a></li>
+            <li><a href="kids.html">Kids</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="sale.html"><span class="nav-sale">Sale</span></a></li>
+        </ul>
+
+        <div class="nav-right">
+            <a href="pfp.html" class="icon-btn" title="Login">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+            </a>
+            <a href="cart.html" class="icon-btn" title="Cart">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path
+                        d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01c.08-.14.12-.31.12-.49 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                </svg>
+            </a>
+        </div>
+    </nav>
+    <section class="contact-hero">
+        <div class="hero-overlay">
+            <h1>CONTACT US</h1>
+            <p>We're here whenever you need us.</p>
+        </div>
+    </section>
+    <section class="contact">
+
+        <div class="contact-left">
+
+            <h1>Get In Touch</h1>
+
+            <p>
+                We'd love to hear from you. Whether you have a question about
+                your order, sizing, or just want to say hello, our team is here
+                to help.
+            </p>
+
+            <div class="info">
+
+                <div class="contact-details">
+
+                    <div>
+                        <h3>Email</h3>
+                        <p>support@kin.com</p>
+                    </div>
+
+                    <div>
+                        <h3>Phone</h3>
+                        <p>+92 300 1234567</p>
+                    </div>
+
+                    <div>
+                        <h3>Address</h3>
+                        <p>Lahore, Pakistan</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="contact-right">
+
+                <form>
+
+                    <input type="text" placeholder="Full Name">
+
+                    <input type="email" placeholder="Email Address">
+
+                    <input type="text" placeholder="Subject">
+
+                    <textarea placeholder="Write your message..."></textarea>
+
+                    <button onclick="alert('message sent successfully')">Send Message</button>
+
+                </form>
+
+            </div>
+
+    </section>
+
+</body>
+
+</html>
